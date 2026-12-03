@@ -54,6 +54,12 @@ De Android-winkelpagina staat op één plek in `PLAY_STORE_URL`; zolang
 `ANDROID_IN_REVIEW` waar is, vermeldt de downloadpagina dat Google de app nog
 beoordeelt en dat beschikbaarheid binnen enkele dagen wordt verwacht.
 
+Sinds 3 december 2026 is `ANDROID_IN_REVIEW` onwaar: Android is beschikbaar in
+Google Play. `APP_AVAILABILITY` bevat de gedeelde platformteksten voor download
+en roadmap, inclusief de beperking tot luisterroutes op Android; vrij vertellen
+volgt later. Met `python3 build.py --app-availability-only` bouwt u uitsluitend
+die twaalf bestaande pagina’s opnieuw. Routepagina’s, data en audio blijven behouden.
+
 Cloudflare serveert HTML met schone adressen: `index.html` als mapadres en
 andere HTML-bestanden zonder `.html`. `public_url()` in `build.py` bepaalt
 deze adressen voor sitemap, canonical, hreflang en interne links. Een gewone

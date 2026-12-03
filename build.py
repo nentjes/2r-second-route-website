@@ -34,9 +34,26 @@ VLOER_VERHALEN_NL = {100: 'honderd'}.get(VLOER_VERHALEN_PER_MAAND, str(VLOER_VER
 APP_STORE_URL = 'https://apps.apple.com/nl/app/2r-second-route/id6802613397'
 # Publieke winkelpagina van het Android-pakket uit het Android-register.
 PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=nl.nentjes.secondroute'
-ANDROID_IN_REVIEW = True  # Roel, 20 november 2026: ingediend bij Google.
+ANDROID_IN_REVIEW = False  # Roel, 3 december 2026: Android is live in Google Play.
 CONTACT_EMAIL = 'hulp@2route.nl'
 PRODUCT_NAME = '2Route'  # Roel, 20 november 2026: product-/vertellernaam, uitgesproken als tworoute.
+
+# Publieke beschikbaarheid en platformverschillen: één tekstbron voor download en roadmap.
+APP_AVAILABILITY = {
+    'nl': dict(ios='De gratis 2R-app voor de iPhone is beschikbaar in de App Store.',
+               android='De gratis 2R-app voor Android is beschikbaar in Google Play. De Android-app bevat de luisterroutes. Vrij vertellen onderweg volgt later.'),
+    'en': dict(ios='The free 2R app for iPhone is available in the App Store.',
+               android='The free 2R app for Android is available on Google Play. The Android app includes the listening routes. Spontaneous narration on the go will follow later.'),
+    'de': dict(ios='Die kostenlose 2R-App für das iPhone ist im App Store verfügbar.',
+               android='Die kostenlose 2R-App für Android ist bei Google Play verfügbar. Die Android-App enthält die Hörrouten. Freies Erzählen unterwegs folgt später.'),
+    'fr': dict(ios='L’application gratuite 2R pour iPhone est disponible sur l’App Store.',
+               android='L’application gratuite 2R pour Android est disponible sur Google Play. L’application Android propose les parcours audio. Les récits spontanés en chemin seront ajoutés plus tard.'),
+    'es': dict(ios='La aplicación gratuita 2R para iPhone está disponible en la App Store.',
+               android='La aplicación gratuita 2R para Android está disponible en Google Play. La aplicación para Android incluye las rutas sonoras. La narración espontánea sobre la marcha llegará más adelante.'),
+    'pt': dict(ios='A aplicação gratuita 2R para iPhone está disponível na App Store.',
+               android='A aplicação gratuita 2R para Android está disponível no Google Play. A aplicação Android inclui os percursos sonoros. A narração espontânea durante a viagem será disponibilizada mais tarde.'),
+}
+
 
 LANG_LABEL = {'nl': 'NL', 'en': 'EN', 'de': 'DE', 'fr': 'FR', 'es': 'ES', 'pt': 'PT'}
 HTML_LANG = {'nl': 'nl', 'en': 'en', 'de': 'de', 'fr': 'fr', 'es': 'es', 'pt': 'pt'}
@@ -701,13 +718,8 @@ ROADMAP_ITEMS = [
           fr='Histoire, nature, art, sport, gastronomie et plus — plus un champ libre pour tout autre centre d\'intérêt.',
           es='Historia, naturaleza, arte, deporte, gastronomía y más —además de un campo libre para cualquier otro interés.',
           pt='História, natureza, arte, desporto, gastronomia e mais — além de um campo livre para qualquer outro interesse.')),
-    ('testflight', dict(nl='De iOS-app', en='The iOS app', de='Die iOS-App', fr="L'app iOS", es='La app de iOS', pt='O app iOS'),
-     dict(nl='2R draait als echte iPhone-app in besloten test, met eigen 2R-icoon en achtergrond-locatie.',
-          en='2R runs as a real iPhone app in closed testing, with its own 2R icon and background location.',
-          de='2R läuft als echte iPhone-App im geschlossenen Test, mit eigenem 2R-Icon und Standort im Hintergrund.',
-          fr='2R fonctionne comme une vraie app iPhone en test fermé, avec sa propre icône 2R et la localisation en arrière-plan.',
-          es='2R funciona como una app real de iPhone en pruebas cerradas, con su propio icono 2R y ubicación en segundo plano.',
-          pt='O 2R funciona como um app real de iPhone em teste fechado, com ícone próprio e localização em segundo plano.')),
+    ('live', dict(nl='De iOS-app', en='The iOS app', de='Die iOS-App', fr="L'app iOS", es='La app de iOS', pt='O app iOS'),
+     {lang: APP_AVAILABILITY[lang]['ios'] for lang in LANGS}),
     ('soon', dict(nl='Verhalen van reizigers', en='Traveler stories', de='Geschichten von Reisenden', fr='Histoires de voyageurs', es='Historias de viajeros', pt='Histórias de viajantes'),
      dict(nl='Mensen die hun eigen streek kennen kunnen zelf verhalen toevoegen — getypt of ingesproken — met naamsvermelding en menselijke goedkeuring vooraf.',
           en='People who know their own region can add their own stories — typed or recorded — with attribution and human approval before publishing.',
@@ -750,13 +762,8 @@ ROADMAP_ITEMS = [
           fr='Restaurants, musées et attractions peuvent obtenir une mention clairement identifiée à leur emplacement.',
           es='Restaurantes, museos y atracciones pueden obtener una mención claramente etiquetada en su ubicación.',
           pt='Restaurantes, museus e atrações podem receber uma menção claramente identificada em seu local.')),
-    ('later', dict(nl='Android', en='Android', de='Android', fr='Android', es='Android', pt='Android'),
-     dict(nl='Dezelfde app, gebouwd voor Android — zelfde codebasis, zelfde ervaring.',
-          en='The same app, built for Android — same codebase, same experience.',
-          de='Dieselbe App, gebaut für Android — gleiche Codebasis, gleiches Erlebnis.',
-          fr='La même application, conçue pour Android — même base de code, même expérience.',
-          es='La misma app, creada para Android —misma base de código, misma experiencia.',
-          pt='O mesmo app, criado para Android — mesma base de código, mesma experiência.')),
+    ('testflight' if ANDROID_IN_REVIEW else 'live', dict(nl='Android', en='Android', de='Android', fr='Android', es='Android', pt='Android'),
+     {lang: APP_AVAILABILITY[lang]['android'] for lang in LANGS}),
     ('later', dict(nl='CarPlay & Android Auto', en='CarPlay & Android Auto', de='CarPlay & Android Auto', fr='CarPlay & Android Auto', es='CarPlay y Android Auto', pt='CarPlay e Android Auto'),
      dict(nl='2R als audio-app naast je navigatie op het autoscherm.',
           en='2R as an audio app alongside your navigation on the car display.',
@@ -1536,34 +1543,34 @@ def page_shell(lang, title, description, active, body, extra_head='', path=None,
 
 DOWNLOAD_TXT = {
     'nl': dict(title='Neem 2R mee', lede='Kies de app voor uw telefoon.', available='Nu beschikbaar', pending='Ter beoordeling bij Google',
-               ios='De gratis 2R-app voor de iPhone is beschikbaar in de App Store.',
+               ios=APP_AVAILABILITY['nl']['ios'],
                review='De Android-app ligt ter beoordeling bij Google en is naar verwachting binnen enkele dagen beschikbaar.',
-               android='De gratis 2R-app voor Android is beschikbaar in Google Play.',
+               android=APP_AVAILABILITY['nl']['android'],
                ios_link='Download in de App Store', play_link='Bekijk Google Play', play_live='Download in Google Play', routes='Bekijk de luisterroutes'),
     'en': dict(title='Take 2R with you', lede='Choose the app for your phone.', available='Available now', pending='Under review by Google',
-               ios='The free 2R app for iPhone is available in the App Store.',
+               ios=APP_AVAILABILITY['en']['ios'],
                review='The Android app is under review by Google and is expected to become available within a few days.',
-               android='The free 2R app for Android is available on Google Play.',
+               android=APP_AVAILABILITY['en']['android'],
                ios_link='Download on the App Store', play_link='View on Google Play', play_live='Download on Google Play', routes='Browse the listening routes'),
     'de': dict(title='2R mitnehmen', lede='Wählen Sie die App für Ihr Telefon.', available='Jetzt verfügbar', pending='Wird von Google geprüft',
-               ios='Die kostenlose 2R-App für das iPhone ist im App Store verfügbar.',
+               ios=APP_AVAILABILITY['de']['ios'],
                review='Die Android-App wird von Google geprüft und ist voraussichtlich in wenigen Tagen verfügbar.',
-               android='Die kostenlose 2R-App für Android ist bei Google Play verfügbar.',
+               android=APP_AVAILABILITY['de']['android'],
                ios_link='Im App Store herunterladen', play_link='Bei Google Play ansehen', play_live='Bei Google Play herunterladen', routes='Hörrouten ansehen'),
     'fr': dict(title='Emporter 2R', lede='Choisissez l’application pour votre téléphone.', available='Disponible maintenant', pending='En cours d’examen par Google',
-               ios='L’application gratuite 2R pour iPhone est disponible sur l’App Store.',
+               ios=APP_AVAILABILITY['fr']['ios'],
                review='L’application Android est en cours d’examen par Google et devrait être disponible dans quelques jours.',
-               android='L’application gratuite 2R pour Android est disponible sur Google Play.',
+               android=APP_AVAILABILITY['fr']['android'],
                ios_link='Télécharger sur l’App Store', play_link='Voir sur Google Play', play_live='Télécharger sur Google Play', routes='Voir les routes audio'),
     'es': dict(title='Lleva 2R contigo', lede='Elige la aplicación para tu teléfono.', available='Ya disponible', pending='En revisión por Google',
-               ios='La aplicación gratuita 2R para iPhone está disponible en la App Store.',
+               ios=APP_AVAILABILITY['es']['ios'],
                review='La aplicación para Android está en revisión por Google y se espera que esté disponible dentro de unos días.',
-               android='La aplicación gratuita 2R para Android está disponible en Google Play.',
+               android=APP_AVAILABILITY['es']['android'],
                ios_link='Descargar en la App Store', play_link='Ver en Google Play', play_live='Descargar en Google Play', routes='Ver las rutas sonoras'),
     'pt': dict(title='Levar o 2R consigo', lede='Escolha a aplicação para o seu telemóvel.', available='Já disponível', pending='Em análise pela Google',
-               ios='A aplicação gratuita 2R para iPhone está disponível na App Store.',
+               ios=APP_AVAILABILITY['pt']['ios'],
                review='A aplicação Android está em análise pela Google e deverá estar disponível dentro de alguns dias.',
-               android='A aplicação gratuita 2R para Android está disponível no Google Play.',
+               android=APP_AVAILABILITY['pt']['android'],
                ios_link='Descarregar na App Store', play_link='Ver no Google Play', play_live='Descarregar no Google Play', routes='Ver os percursos sonoros'),
 }
 
@@ -3454,6 +3461,8 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--app-availability-only', action='store_true',
+                       help='Werk alleen downloadpagina’s en platformstatus op de roadmap bij.')
     scope.add_argument('--brand-name-only', action='store_true',
                        help='Werk alleen de product-/vertellernaam bij in de bestaande publicatie.')
     scope.add_argument('--discovery-only', action='store_true',
@@ -3467,7 +3476,12 @@ if __name__ == "__main__":
     scope.add_argument('--route-guidance-only', action='store_true',
                        help='Werk alleen volgtekst en startlinks bij in bestaande routetegels en routepagina’s.')
     args = parser.parse_args()
-    if args.brand_name_only:
+    if args.app_availability_only:
+        for lang in LANGS:
+            write(f'{lang}/download/index.html', build_download(lang))
+            write(f'{lang}/roadmap.html', build_roadmap(lang))
+        print(f'Beschikbaarheid bijgewerkt in downloadpagina’s en roadmap, in {len(LANGS)} talen; bestaande routepublicatie behouden.')
+    elif args.brand_name_only:
         build_brand_name_only()
     elif args.discovery_only:
         build_discovery_only()
