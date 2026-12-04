@@ -1,97 +1,126 @@
 {
   "decision": "B-122",
-  "effective_build": 124,
-  "updated": "2026-10-23",
+  "updated": "2026-12-04",
   "languages": {
     "nl": {
       "heading": "Wat 2R van je gebruikt, en hoe lang.",
       "draft": "Concept — wacht op vrijgave door Roel",
       "paragraphs": [
+        "Dit beleid gaat over de app op de iPhone en op Android. De Android-app kent geen aankopen. Routebeheerders die 2R Studio gebruiken, loggen in met hun e-mailadres; dat staat los van reizigers.",
         "2R gebruikt je locatie om te vertellen over wat je passeert. Je positie gaat daarvoor naar onze server en wordt daar hoogstens {locatie} dagen bewaard, om jouw eigen ervaring te verbeteren en fouten te herstellen. Daarna wordt hij automatisch gewist.",
+        "De app geeft je telefoon een willekeurig nummer, zodat onze server je tegoed, ingewisselde codes en logboek kan terugvinden. Dat nummer zegt niets over wie je bent en gaat niet mee naar een ander toestel. Op een iPhone blijft het bewaard als je de app opnieuw installeert; op Android krijg je dan een nieuw nummer.",
         "Stel je 2R een vraag met je stem, dan gaat de opname naar onze server om er tekst van te maken. De opname bewaren we niet; de tekst van je vraag hoogstens {vraag_tekst} dagen.",
-        "We bouwen geen profiel van je op, verkopen niets door en delen je gegevens niet met anderen. De bedrijven die onze verhalen en stemmen maken (Google, OpenAI) en onze server (Cloudflare) werken in onze opdracht.",
+        "We bouwen geen profiel van je op en verkopen je gegevens niet. De bedrijven die onze verhalen en stemmen maken (Google, ElevenLabs) en onze server (Cloudflare) werken in onze opdracht.",
+        "Kaart- en plaatsgegevens halen we van OpenStreetMap-diensten en Wikipedia. Bij die aanvragen zien zij je IP-adres en, afhankelijk van het verzoek, je positie of het kaartgebied dat je bekijkt; geen naam of toestelnummer.",
         "Tips van partners onderweg staan uit, tenzij je ze zelf aanzet in de instellingen.",
-        "Er is geen account, geen wachtwoord en geen e-mailadres. Onder het tandwiel, bij \"Wat 2R van jou bewaart\", zie je wat er van jouw toestel bekend is, kun je een uitdraai maken en alles wissen. Wie als tester meedoet, wordt volledig gevolgd; dat staat er dan bij."
+        "In de reizigersapp is er geen account, geen wachtwoord en geen e-mailadres nodig. Onder het tandwiel, bij \"Wat 2R van jou bewaart\", zie je wat er van jouw toestel bekend is, kun je een uitdraai maken en je logboek en verhalen wissen. Wie als tester meedoet, wordt volledig gevolgd; dat staat er dan bij.",
+        "Uit het technische logboek zien wij ook hoe de app als geheel wordt gebruikt, om hem te verbeteren — nooit om jou te volgen."
       ],
       "updated": "Laatst bijgewerkt: {date}",
-      "rollout": "Deze uitleg hoort bij appbuild {build}. Gesproken vragen en tips van partners zijn nog niet beschikbaar; de afspraken hierover gelden zodra die functies worden toegevoegd.",
+      "rollout": "Deze uitleg geldt voor de iPhone-app in de App Store (build {build}) en voor de Android-app. Gesproken vragen en tips van partners zijn nog niet beschikbaar; de afspraken hierover gelden zodra die functies worden toegevoegd.",
       "details_heading": "Overige gegevens en jouw keuzes",
-      "details": "Het technische logboek bewaren we hoogstens {logboek} dagen en gegenereerde verhalen hoogstens {verhalen} dagen; meldingen over onjuiste verhalen hoogstens {meldingen} dagen. Voor aankoopgegevens geldt de wettelijke bewaartermijn; die vallen buiten het wissen van je logboek. Met “Niets bijhouden” stop je het logboek. Voor testers geldt dit niet: hun activiteiten worden volledig gelogd, zoals vooraf wordt vermeld."
+      "details": "Het technische logboek bewaren we hoogstens {logboek} dagen en gegenereerde verhalen hoogstens {verhalen} dagen. De naam van de plaats of streek waar een verhaal over ging, kan in het technische logboek blijven; je precieze positie wordt uiterlijk na {locatie} dagen verwijderd. Meld je dat een verhaal niet klopt, dan bewaren we die melding hoogstens {meldingen} dagen. Meldingen en aankoopgegevens vallen buiten \"Alles wissen\". Voor aankoopgegevens geldt de wettelijke bewaartermijn. Met \"Niets bijhouden\" stop je het logboek en het bewaren van je positie. Voor testers geldt dit niet: hun activiteiten worden volledig gelogd, zoals vooraf wordt vermeld.",
+      "home": "Geen account of wachtwoord. Je positie bewaren we hoogstens {locatie} dagen, alleen voor jouw eigen ervaring; met 'Niets bijhouden' zet je dat uit. Je kunt altijd inzien, meenemen of wissen wat 2R heeft bewaard."
     },
     "en": {
       "heading": "What 2R uses, and for how long.",
       "draft": "Draft — awaiting Roel’s approval",
       "paragraphs": [
+        "This policy applies to the app on iPhone and on Android. The Android app has no purchases. Route managers who use 2R Studio sign in with their email address; this is separate from travellers.",
         "2R uses your location to tell you about what you pass. Your position is sent to our server for that purpose and kept there for at most {locatie} days, to improve your own experience and to fix mistakes. After that it is deleted automatically.",
+        "The app gives your phone a random number, so our server can find your credit, redeemed codes and log. That number says nothing about who you are and does not move to another device. On an iPhone it is kept if you reinstall the app; on Android you get a new number.",
         "If you ask 2R a question with your voice, the recording is sent to our server to turn it into text. We do not keep the recording; the text of your question is kept for at most {vraag_tekst} days.",
-        "We do not build a profile of you, we do not sell anything on, and we do not share your data with others. The companies that produce our stories and voices (Google, OpenAI) and our server (Cloudflare) work on our behalf.",
+        "We do not build a profile of you or sell your data. The companies that make our stories and voices (Google, ElevenLabs) and our server (Cloudflare) work on our behalf.",
+        "Map and place data come from OpenStreetMap services and Wikipedia. These requests reveal your IP address and, depending on the request, your position or the map area you are viewing; not your name or device number.",
         "Tips from partners along the way are off unless you switch them on in the settings.",
-        "There is no account, no password and no e-mail address. Under the gear icon, at \"What 2R keeps about you\", you can see what is known from your device, export it and delete everything. Testers are fully logged; that is stated when you join."
+        "The traveller app requires no account, password or email address. Under the gear icon, at \"Wat 2R van jou bewaart\" (what 2R keeps about you), you can see what is known from your device, export it and erase your log and stories. Testers are fully logged; this is stated when you join.",
+        "The technical log also shows us how the app is used as a whole, so we can improve it — never to follow you."
       ],
       "updated": "Last updated: {date}",
-      "rollout": "This information applies to app build {build}. Voice questions and partner tips are not yet available; these arrangements apply when those features are introduced.",
+      "rollout": "This information applies to the iPhone app in the App Store (build {build}) and to the Android app. Voice questions and partner tips are not yet available; these arrangements apply when those features are introduced.",
       "details_heading": "Other data and your choices",
-      "details": "Technical logs and generated stories are kept for at most {logboek} and {verhalen} days respectively; reports of incorrect stories for at most {meldingen} days. Purchase records are subject to the statutory retention period and are not erased when you delete your log. “Keep nothing” stops logging. This does not apply to testers: their activities are fully logged, as explained in advance."
+      "details": "Technical logs and generated stories are kept for at most {logboek} and {verhalen} days respectively. The name of the place or region a story was about may remain in the technical log; your precise position is removed within {locatie} days. If you report an incorrect story, we keep that report for at most {meldingen} days. Reports and purchase records are not covered by \"Alles wissen\" (delete everything). Purchase records are subject to the statutory retention period. \"Niets bijhouden\" (keep nothing) stops logging and the storage of your position. This does not apply to testers: their activities are fully logged, as explained in advance.",
+      "home": "No account or password. We keep your position for at most {locatie} days, only for your own experience; 'Niets bijhouden' (keep nothing) in the settings switches it off. You can always view, export or erase what 2R has kept."
     },
     "de": {
       "heading": "Welche Daten 2R von dir verwendet und wie lange.",
       "draft": "Entwurf — wartet auf Roels Freigabe",
       "paragraphs": [
+        "Diese Hinweise gelten für die App auf dem iPhone und auf Android. In der Android-App gibt es keine Käufe. Routenbetreiber, die 2R Studio nutzen, melden sich mit ihrer E-Mail-Adresse an; das ist von den Reisenden getrennt.",
         "2R nutzt deinen Standort, um dir von den Orten zu erzählen, an denen du vorbeikommst. Deine Position wird dafür an unseren Server gesendet und dort höchstens {locatie} Tage gespeichert, um dein eigenes Erlebnis zu verbessern und Fehler zu beheben. Danach wird sie automatisch gelöscht.",
+        "Die App weist deinem Telefon eine zufällige Nummer zu, damit unser Server dein Guthaben, eingelöste Codes und dein Protokoll wiederfindet. Diese Nummer sagt nichts darüber aus, wer du bist, und wird nicht auf ein anderes Gerät übertragen. Auf dem iPhone bleibt sie bei einer Neuinstallation der App erhalten; auf Android erhältst du dann eine neue Nummer.",
         "Wenn du 2R eine Frage per Sprache stellst, wird die Aufnahme an unseren Server gesendet, um sie in Text umzuwandeln. Wir speichern die Aufnahme nicht; der Text deiner Frage wird höchstens {vraag_tekst} Tage aufbewahrt.",
-        "Wir erstellen kein Profil von dir, verkaufen keine Daten weiter und geben deine Daten nicht an andere weiter. Die Unternehmen, die unsere Geschichten und Stimmen erzeugen (Google, OpenAI), und unser Serveranbieter (Cloudflare) arbeiten in unserem Auftrag.",
+        "Wir erstellen kein Profil von dir und verkaufen deine Daten nicht. Die Unternehmen, die unsere Geschichten und Stimmen erzeugen (Google, ElevenLabs), und unser Serveranbieter (Cloudflare) arbeiten in unserem Auftrag.",
+        "Karten- und Ortsdaten beziehen wir von OpenStreetMap-Diensten und Wikipedia. Bei diesen Anfragen sehen die Dienste deine IP-Adresse und, je nach Anfrage, deine Position oder den angezeigten Kartenausschnitt; nicht deinen Namen oder deine Gerätenummer.",
         "Tipps von Partnern unterwegs sind ausgeschaltet, es sei denn, du aktivierst sie selbst in den Einstellungen.",
-        "Es gibt kein Konto, kein Passwort und keine E-Mail-Adresse. Unter dem Zahnradsymbol bei „Was 2R über dich speichert“ kannst du sehen, welche Daten von deinem Gerät bekannt sind, sie exportieren und alles löschen. Bei Testern werden alle Aktivitäten protokolliert; darauf wird hingewiesen."
+        "Die App für Reisende erfordert weder ein Konto noch ein Passwort oder eine E-Mail-Adresse. Unter dem Zahnradsymbol bei \"Wat 2R van jou bewaart\" (was 2R über dich speichert) kannst du die Daten deines Geräts einsehen, exportieren und dein Protokoll und deine Geschichten löschen. Bei Testern werden alle Aktivitäten protokolliert; darauf wird bei der Anmeldung hingewiesen.",
+        "Das technische Protokoll zeigt uns auch, wie die App insgesamt genutzt wird, damit wir sie verbessern können — niemals, um dich zu verfolgen."
       ],
       "updated": "Zuletzt aktualisiert: {date}",
-      "rollout": "Diese Informationen gelten für App-Build {build}. Sprachfragen und Partnertipps sind noch nicht verfügbar; die beschriebenen Regeln gelten, sobald diese Funktionen eingeführt werden.",
+      "rollout": "Diese Hinweise gelten für die iPhone-App im App Store (Build {build}) und für die Android-App. Sprachfragen und Partnertipps sind noch nicht verfügbar; die beschriebenen Regeln gelten, sobald diese Funktionen eingeführt werden.",
       "details_heading": "Weitere Daten und deine Wahlmöglichkeiten",
-      "details": "Technische Protokolle und generierte Geschichten speichern wir höchstens {logboek} beziehungsweise {verhalen} Tage; Meldungen über fehlerhafte Geschichten höchstens {meldingen} Tage. Für Kaufbelege gilt die gesetzliche Aufbewahrungsfrist; sie werden beim Löschen deines Protokolls nicht gelöscht. „Nichts aufzeichnen“ stoppt die Protokollierung. Für Tester gilt das nicht: Ihre Aktivitäten werden wie vorab angekündigt vollständig protokolliert."
+      "details": "Technische Protokolle und generierte Geschichten speichern wir höchstens {logboek} beziehungsweise {verhalen} Tage. Der Name des Orts oder der Region, von dem eine Geschichte handelt, kann im technischen Protokoll bleiben; deine genaue Position wird spätestens nach {locatie} Tagen entfernt. Meldest du eine fehlerhafte Geschichte, speichern wir diese Meldung höchstens {meldingen} Tage. Meldungen und Kaufbelege fallen nicht unter \"Alles wissen\" (alles löschen). Für Kaufbelege gilt die gesetzliche Aufbewahrungsfrist. \"Niets bijhouden\" (nichts protokollieren) beendet die Protokollierung und die Speicherung deiner Position. Für Tester gilt das nicht: Ihre Aktivitäten werden wie vorab angekündigt vollständig protokolliert.",
+      "home": "Kein Konto und kein Passwort. Deine Position speichern wir höchstens {locatie} Tage, nur für dein eigenes Erlebnis. Mit 'Niets bijhouden' (nichts protokollieren) in den Einstellungen schaltest du das aus. Du kannst jederzeit einsehen, exportieren oder löschen, was 2R gespeichert hat."
     },
     "fr": {
       "heading": "Les données que 2R utilise et leur durée de conservation.",
       "draft": "Projet — en attente de l’accord de Roel",
       "paragraphs": [
+        "Cette politique concerne l’application sur iPhone et sur Android. L’application Android ne propose aucun achat. Les gestionnaires de parcours qui utilisent 2R Studio se connectent avec leur adresse e-mail ; cela est distinct des voyageurs.",
         "2R utilise votre position pour vous raconter ce que vous croisez. Votre position est envoyée à notre serveur à cette fin et y est conservée pendant {locatie} jours au maximum, pour améliorer votre propre expérience et corriger les erreurs. Elle est ensuite supprimée automatiquement.",
+        "L’application attribue à votre téléphone un numéro aléatoire afin que notre serveur retrouve votre crédit, vos codes échangés et votre journal. Ce numéro ne dit rien de votre identité et n’est pas transféré vers un autre appareil. Sur iPhone, il est conservé si vous réinstallez l’application ; sur Android, vous recevez alors un nouveau numéro.",
         "Si vous posez une question à 2R à voix haute, l’enregistrement est envoyé à notre serveur pour être transcrit en texte. Nous ne conservons pas l’enregistrement ; le texte de votre question est conservé pendant {vraag_tekst} jours au maximum.",
-        "Nous ne créons pas de profil vous concernant, ne revendons aucune donnée et ne partageons pas vos données avec d’autres. Les entreprises qui produisent nos récits et nos voix (Google, OpenAI) et notre hébergeur (Cloudflare) travaillent pour notre compte.",
+        "Nous ne créons pas de profil vous concernant et ne vendons pas vos données. Les entreprises qui produisent nos récits et nos voix (Google, ElevenLabs) et notre hébergeur (Cloudflare) travaillent pour notre compte.",
+        "Les données cartographiques et les informations sur les lieux proviennent de services OpenStreetMap et de Wikipédia. Lors de ces requêtes, ces services voient votre adresse IP et, selon la requête, votre position ou la zone de carte consultée ; ni votre nom ni votre numéro d’appareil.",
         "Les conseils de partenaires en chemin sont désactivés, sauf si vous les activez vous-même dans les paramètres.",
-        "Il n’y a ni compte, ni mot de passe, ni adresse e-mail. Sous l’icône en forme d’engrenage, dans « Ce que 2R conserve à votre sujet », vous pouvez consulter les données connues de votre appareil, les exporter et tout supprimer. Toutes les activités des testeurs sont enregistrées ; cela leur est indiqué."
+        "L’application destinée aux voyageurs ne nécessite ni compte, ni mot de passe, ni adresse e-mail. Sous l’icône d’engrenage, dans \"Wat 2R van jou bewaart\" (ce que 2R conserve à votre sujet), vous pouvez consulter les données de votre appareil, les exporter et effacer votre journal et vos récits. Toutes les activités des testeurs sont enregistrées ; cela est indiqué lors de l’inscription.",
+        "Le journal technique nous permet aussi de voir comment l’application est utilisée dans son ensemble afin de l’améliorer — jamais pour vous suivre."
       ],
       "updated": "Dernière mise à jour : {date}",
-      "rollout": "Ces informations concernent la version {build} de l’app. Les questions vocales et les conseils de partenaires ne sont pas encore disponibles ; ces règles s’appliqueront lors de leur introduction.",
+      "rollout": "Ces informations concernent l’application iPhone dans l’App Store (version de compilation {build}) et l’application Android. Les questions vocales et les conseils de partenaires ne sont pas encore disponibles ; ces règles s’appliqueront lors de leur introduction.",
       "details_heading": "Autres données et vos choix",
-      "details": "Les journaux techniques et les récits générés sont conservés pendant {logboek} et {verhalen} jours au maximum respectivement ; les signalements de récits incorrects pendant {meldingen} jours au maximum. Les données d’achat sont soumises à la durée légale de conservation et ne sont pas effacées lors de la suppression du journal. « Ne rien enregistrer » arrête la journalisation. Cela ne s’applique pas aux testeurs : toutes leurs activités sont enregistrées, comme indiqué au préalable."
+      "details": "Les journaux techniques et les récits générés sont conservés pendant {logboek} et {verhalen} jours au maximum respectivement. Le nom du lieu ou de la région dont traite un récit peut rester dans le journal technique ; votre position précise est supprimée au plus tard après {locatie} jours. Si vous signalez un récit incorrect, nous conservons ce signalement pendant {meldingen} jours au maximum. Les signalements et les données d’achat ne sont pas concernés par \"Alles wissen\" (tout effacer). Les données d’achat sont soumises à la durée légale de conservation. \"Niets bijhouden\" (ne rien enregistrer) arrête la journalisation et la conservation de votre position. Cela ne s’applique pas aux testeurs : toutes leurs activités sont enregistrées, comme indiqué au préalable.",
+      "home": "Aucun compte ni mot de passe. Nous conservons votre position pendant {locatie} jours au maximum, uniquement pour votre propre expérience. L’option 'Niets bijhouden' (ne rien enregistrer) dans les paramètres désactive cette conservation. Vous pouvez toujours consulter, exporter ou effacer les données conservées par 2R."
     },
     "es": {
       "heading": "Qué datos utiliza 2R y durante cuánto tiempo.",
       "draft": "Borrador — pendiente de la aprobación de Roel",
       "paragraphs": [
+        "Esta política se aplica a la aplicación para iPhone y Android. La aplicación Android no permite compras. Los gestores de rutas que utilizan 2R Studio inician sesión con su correo electrónico; esto es independiente de los viajeros.",
         "2R utiliza tu ubicación para contarte historias sobre los lugares por los que pasas. Tu posición se envía a nuestro servidor con ese fin y se conserva allí durante un máximo de {locatie} días, para mejorar tu propia experiencia y corregir errores. Después se elimina automáticamente.",
+        "La aplicación asigna a tu teléfono un número aleatorio para que nuestro servidor encuentre tu saldo, los códigos canjeados y tu registro. Ese número no indica quién eres y no se transfiere a otro dispositivo. En un iPhone se conserva si reinstalas la aplicación; en Android recibes entonces un número nuevo.",
         "Si haces una pregunta a 2R con tu voz, la grabación se envía a nuestro servidor para convertirla en texto. No conservamos la grabación; el texto de tu pregunta se conserva durante un máximo de {vraag_tekst} días.",
-        "No creamos un perfil sobre ti, no vendemos tus datos ni los compartimos con otros. Las empresas que producen nuestras historias y voces (Google, OpenAI) y nuestro proveedor de alojamiento (Cloudflare) trabajan por encargo nuestro.",
+        "No creamos un perfil sobre ti ni vendemos tus datos. Las empresas que producen nuestras historias y voces (Google, ElevenLabs) y nuestro proveedor de alojamiento (Cloudflare) trabajan por encargo nuestro.",
+        "Los datos de mapas y lugares proceden de servicios de OpenStreetMap y de Wikipedia. En esas solicitudes, dichos servicios ven tu dirección IP y, según la solicitud, tu posición o la zona del mapa que estás viendo; no tu nombre ni tu número de dispositivo.",
         "Las recomendaciones de socios durante el recorrido están desactivadas, salvo que las actives tú en los ajustes.",
-        "No hay cuenta, contraseña ni dirección de correo electrónico. Bajo el icono del engranaje, en « Qué guarda 2R sobre ti », puedes consultar los datos conocidos de tu dispositivo, exportarlos y borrarlo todo. Se registran todas las actividades de quienes participan como probadores; se les informa de ello."
+        "La aplicación para viajeros no requiere cuenta, contraseña ni correo electrónico. Bajo el icono del engranaje, en \"Wat 2R van jou bewaart\" (qué guarda 2R sobre ti), puedes consultar los datos de tu dispositivo, exportarlos y borrar tu registro y tus historias. Se registran todas las actividades de los probadores; se informa de ello al inscribirse.",
+        "El registro técnico también nos muestra cómo se utiliza la aplicación en su conjunto para mejorarla — nunca para seguirte."
       ],
       "updated": "Última actualización: {date}",
-      "rollout": "Esta información corresponde a la versión {build} de la app. Las preguntas por voz y las recomendaciones de socios aún no están disponibles; estas condiciones se aplicarán cuando se incorporen esas funciones.",
+      "rollout": "Esta información se aplica a la aplicación para iPhone en la App Store (compilación {build}) y a la aplicación Android. Las preguntas de voz y las recomendaciones de socios aún no están disponibles; estas condiciones se aplicarán cuando se introduzcan esas funciones.",
       "details_heading": "Otros datos y tus opciones",
-      "details": "Los registros técnicos y las historias generadas se conservan durante un máximo de {logboek} y {verhalen} días, respectivamente; los avisos sobre historias incorrectas durante un máximo de {meldingen} días. Los datos de compra están sujetos al plazo legal de conservación y no se borran al eliminar tu registro. « No registrar nada » detiene el registro. Esto no se aplica a los probadores: se registran todas sus actividades, tal como se informa previamente."
+      "details": "Los registros técnicos y las historias generadas se conservan durante un máximo de {logboek} y {verhalen} días, respectivamente. El nombre del lugar o la región sobre la que trataba una historia puede permanecer en el registro técnico; tu posición precisa se elimina en un plazo máximo de {locatie} días. Si informas de una historia incorrecta, conservamos ese informe durante un máximo de {meldingen} días. Los informes y los datos de compra no se incluyen en \"Alles wissen\" (borrar todo). Los datos de compra están sujetos al plazo legal de conservación. \"Niets bijhouden\" (no guardar nada) detiene el registro y la conservación de tu posición. Esto no se aplica a los probadores: todas sus actividades se registran, como se explica de antemano.",
+      "home": "Sin cuenta ni contraseña. Conservamos tu posición durante un máximo de {locatie} días, solo para tu propia experiencia. La opción 'Niets bijhouden' (no guardar nada) en los ajustes lo desactiva. Siempre puedes consultar, exportar o borrar lo que 2R haya guardado."
     },
     "pt": {
       "heading": "Que dados o 2R utiliza e durante quanto tempo.",
       "draft": "Rascunho — aguarda aprovação de Roel",
       "paragraphs": [
+        "Esta política aplica-se à aplicação para iPhone e Android. A aplicação Android não permite compras. Os gestores de percursos que utilizam o 2R Studio iniciam sessão com o seu endereço de e-mail; isto é independente dos viajantes.",
         "O 2R utiliza a sua localização para contar histórias sobre os lugares por onde passa. A sua posição é enviada para o nosso servidor para esse fim e guardada durante, no máximo, {locatie} dias, para melhorar a sua própria experiência e corrigir erros. Depois é apagada automaticamente.",
+        "A aplicação atribui ao seu telefone um número aleatório para que o nosso servidor encontre o seu saldo, os códigos utilizados e o seu registo. Esse número não indica quem é e não passa para outro dispositivo. Num iPhone, é mantido se reinstalar a aplicação; no Android, recebe então um número novo.",
         "Se fizer uma pergunta ao 2R com a sua voz, a gravação é enviada para o nosso servidor para ser convertida em texto. Não guardamos a gravação; o texto da sua pergunta é guardado durante, no máximo, {vraag_tekst} dias.",
-        "Não criamos um perfil sobre si, não vendemos os seus dados nem os partilhamos com outros. As empresas que produzem as nossas histórias e vozes (Google, OpenAI) e o nosso fornecedor de alojamento (Cloudflare) trabalham por nossa conta.",
+        "Não criamos um perfil seu nem vendemos os seus dados. As empresas que produzem as nossas histórias e vozes (Google, ElevenLabs) e o nosso servidor (Cloudflare) trabalham por nossa conta.",
+        "Os dados de mapas e lugares vêm de serviços do OpenStreetMap e da Wikipédia. Nestes pedidos, esses serviços veem o seu endereço IP e, consoante o pedido, a sua posição ou a área do mapa que está a consultar; não veem o seu nome nem o número do dispositivo.",
         "As sugestões de parceiros durante o percurso estão desativadas, a menos que as ative nas definições.",
-        "Não há conta, palavra-passe nem endereço de e-mail. No ícone da engrenagem, em « O que o 2R guarda sobre si », pode consultar os dados conhecidos do seu dispositivo, exportá-los e apagar tudo. Todas as atividades de quem participa como testador são registadas; isso é indicado aos participantes."
+        "A aplicação para viajantes não exige conta, palavra-passe ou endereço de e-mail. Sob a roda dentada, em \"Wat 2R van jou bewaart\" (o que o 2R guarda sobre si), pode consultar os dados do seu dispositivo, exportá-los e apagar o seu registo e as suas histórias. As atividades dos testadores são totalmente registadas; isso é indicado ao aderir.",
+        "O registo técnico também nos mostra como a aplicação é utilizada no seu conjunto para a melhorarmos — nunca para o seguir."
       ],
       "updated": "Última atualização: {date}",
-      "rollout": "Estas informações aplicam-se à versão {build} da app. As perguntas por voz e as sugestões de parceiros ainda não estão disponíveis; estas regras aplicar-se-ão quando essas funções forem introduzidas.",
+      "rollout": "Estas informações aplicam-se à aplicação para iPhone na App Store (compilação {build}) e à aplicação Android. As perguntas por voz e as sugestões de parceiros ainda não estão disponíveis; estas condições aplicar-se-ão quando essas funcionalidades forem introduzidas.",
       "details_heading": "Outros dados e as suas escolhas",
-      "details": "Os registos técnicos e as histórias geradas são guardados durante, no máximo, {logboek} e {verhalen} dias, respetivamente; as comunicações de histórias incorretas durante, no máximo, {meldingen} dias. Os dados de compra estão sujeitos ao prazo legal de conservação e não são apagados ao eliminar o seu registo. « Não registar nada » interrompe o registo. Isto não se aplica aos testadores: todas as suas atividades são registadas, conforme indicado previamente."
+      "details": "Os registos técnicos e as histórias geradas são conservados durante, no máximo, {logboek} e {verhalen} dias, respetivamente. O nome do lugar ou da região de uma história pode permanecer no registo técnico; a sua posição exata é removida no prazo máximo de {locatie} dias. Se comunicar uma história incorreta, guardamos essa comunicação durante, no máximo, {meldingen} dias. As comunicações e os dados de compras não estão abrangidos por \"Alles wissen\" (apagar tudo). Os dados de compras estão sujeitos ao prazo legal de conservação. \"Niets bijhouden\" (não guardar nada) interrompe o registo e a conservação da sua posição. Isto não se aplica aos testadores: as suas atividades são totalmente registadas, como explicado previamente.",
+      "home": "Sem conta nem palavra-passe. Guardamos a sua posição durante, no máximo, {locatie} dias, apenas para a sua própria experiência. A opção 'Niets bijhouden' (não guardar nada) nas definições desativa este registo. Pode sempre consultar, exportar ou apagar o que o 2R guardou."
     }
   }
 }

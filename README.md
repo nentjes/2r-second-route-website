@@ -28,7 +28,7 @@ Belangrijke pagina's:
 - `/{taal}/kwaliteit/` — controleerbare werkwijze voor bronnen, redactie en correcties
 - `/{taal}/roadmap` en `/{taal}/privacy`
 
-Routeaantallen, provincies, afstanden, hoofdstukken en begaanbaarheid worden bij elke build uit `public/routes-data/index.json` en `routes-content/` gelezen. De visuele bron is `docs/2R-stijlgids-v1.0.md` in het bovenliggende 2Route-
+Routeaantallen, provincies, afstanden, hoofdstukken en begaanbaarheid worden bij elke build uit `public/routes-data/index.json` en `routes-content/` gelezen. De visuele bron is `docs/2R-MERKHANDLEIDING-v1.0.md` in het bovenliggende 2Route-
 project. Route-inhoud en audio worden samen met de app beheerd en vallen buiten
 de redactionele websitegenerator.
 
@@ -59,6 +59,19 @@ Google Play. `APP_AVAILABILITY` bevat de gedeelde platformteksten voor download
 en roadmap, inclusief de beperking tot luisterroutes op Android; vrij vertellen
 volgt later. Met `python3 build.py --app-availability-only` bouwt u uitsluitend
 die twaalf bestaande pagina’s opnieuw. Routepagina’s, data en audio blijven behouden.
+
+De privacytekst en het privacyblok op de homepage komen voor alle zes talen uit
+`privacy.json`. `privacy_policy.py` vult de bewaartermijnen en de gepubliceerde
+iPhone-build in uit `../gedeeld/waarheden.json`; een kandidaatbuild wordt niet
+als winkelversie gepresenteerd. De tekst beschrijft ook Android, de opslag van
+het toestelnummer, Studio-accounts en de ontvangers van kaart- en plaatsaanvragen.
+
+Met `python3 build.py --privacy-and-home-only` worden uitsluitend de zes
+privacypagina’s en het privacyblok op de zes bestaande homepages bijgewerkt.
+Andere homepage-inhoud en de bestaande routepublicatie blijven daarbij behouden.
+`python3 check_privacy.py` controleert onder meer gewijzigde bewaartermijnen,
+platformen, de werkelijke Nederlandse instellingsnaam, herhaalbaarheid en het
+uitblijven van een gedeeltelijke publicatie als een taalbestand ontbreekt.
 
 Cloudflare serveert HTML met schone adressen: `index.html` als mapadres en
 andere HTML-bestanden zonder `.html`. `public_url()` in `build.py` bepaalt

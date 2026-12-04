@@ -29,6 +29,10 @@ if type(VLOER_VERHALEN_PER_MAAND) is not int or VLOER_VERHALEN_PER_MAAND <= 0:
     raise ValueError('stemmen.vloer_verhalen_per_maand moet een positief geheel getal zijn')
 VLOER_VERHALEN_NL = {100: 'honderd'}.get(VLOER_VERHALEN_PER_MAAND, str(VLOER_VERHALEN_PER_MAAND))
 
+# Homepage en volledige privacytekst delen dezelfde bron en bewaartermijnen.
+from privacy_policy import load_policy
+PRIVACY_COPY = load_policy()
+
 # Enige waarheid voor alle publieke downloadknoppen. De volledige, door Apple
 # gepubliceerde URL voorkomt dat de verkorte landloze link onderweg strandt.
 APP_STORE_URL = 'https://apps.apple.com/nl/app/2r-second-route/id6802613397'
@@ -105,7 +109,7 @@ SITE = {
     f1_h='Lokale bronnen eerst', f1_p="Gemeentesites, VVV's en erfgoedorganisaties — niet alleen Wikipedia. In het buitenland wordt de lokale taal gebruikt en in jouw taal naverteld.",
     f2_h='Gidsmodus', f2_p='Eén doorlopend verhaal met het gebied als rode draad — land, provincie, streek, plaats — in plaats van losse weetjes.',
     f3_h='Eerlijk, altijd', f3_p=f'{PRODUCT_NAME} doet nooit alsof hij weet wat je ziet. Onder ieder verhaal staat of het ter plekke is geschreven of redactioneel is nagekeken, met een knop om een fout te melden.',
-    f4_h='Privacy voorop', f4_p='Geen account of wachtwoord. Je locatie wordt standaard niet bewaard — alleen als je dat zelf aanzet. Je kunt altijd inzien, meenemen of wissen wat 2R heeft bewaard.',
+    f4_h='Privacy voorop', f4_p=PRIVACY_COPY['nl']['home'],
     f5_h='Individueel of familie', f5_p='Eigen interesses, samen luisteren en onderweg een reisquiz spelen. Jij kiest hoeveel ruimte de verteller krijgt.',
     f6_h='Werkt overal', f6_p='Getest in Nederland én tijdens een rit door Lombardije — dezelfde kwaliteit, in jouw taal verteld.',
     stories_eyebrow='03 · De steden spreken', stories_h2='Vijf steden.<br>Vijf verschillende stemmen.',
@@ -150,7 +154,7 @@ SITE = {
     f1_h='Local sources first', f1_p='Municipal sites, tourism boards and heritage organisations — not just Wikipedia. Abroad, local-language sources are used and retold in your own language.',
     f2_h='Guide mode', f2_p='One continuous story with the region as its through-line — country, province, area, town — instead of disconnected facts.',
     f3_h='Always honest', f3_p=f'{PRODUCT_NAME} never pretends to know what you can see. Every story says whether it was written on the spot or reviewed by an editor, with a button to report an error.',
-    f4_h='Privacy first', f4_p='No account or password. Your location is not stored by default — only if you enable it. You can always view, export or erase what 2R has kept.',
+    f4_h='Privacy first', f4_p=PRIVACY_COPY['en']['home'],
     f5_h='Solo or family', f5_p='Choose your interests, listen together and play a travel quiz along the way. You decide how much space the narrator gets.',
     f6_h='Works anywhere', f6_p='Tested in the Netherlands and on a drive through Lombardy, Italy — same quality, narrated in your own language.',
     stories_eyebrow='03 · The cities speak', stories_h2='Five cities.<br>Five different voices.',
@@ -195,7 +199,7 @@ SITE = {
     f1_h='Lokale Quellen zuerst', f1_p='Gemeindeseiten, Tourismusverbände und Denkmalorganisationen — nicht nur Wikipedia. Im Ausland werden lokalsprachige Quellen genutzt und in deiner Sprache nacherzählt.',
     f2_h='Guide-Modus', f2_p='Eine durchgehende Geschichte mit der Region als rotem Faden — Land, Provinz, Gegend, Ort — statt einzelner Fakten.',
     f3_h='Immer ehrlich', f3_p=f'{PRODUCT_NAME} behauptet nie, genau zu wissen, was du siehst. Unter jeder Geschichte steht, ob sie vor Ort geschrieben oder redaktionell geprüft wurde, samt Fehlermeldung.',
-    f4_h='Datenschutz zuerst', f4_p='Kein Konto und kein Passwort. Dein Standort wird standardmäßig nicht gespeichert — nur wenn du es selbst aktivierst. Du kannst gespeicherte Daten einsehen, mitnehmen oder löschen.',
+    f4_h='Datenschutz zuerst', f4_p=PRIVACY_COPY['de']['home'],
     f5_h='Einzeln oder als Familie', f5_p='Wähle deine Interessen, hört gemeinsam zu und spielt unterwegs ein Reisequiz. Du bestimmst, wie viel Raum die Stimme bekommt.',
     f6_h='Funktioniert überall', f6_p='Getestet in den Niederlanden und auf einer Fahrt durch die Lombardei — gleiche Qualität, in deiner Sprache erzählt.',
     stories_eyebrow='03 · Die Städte sprechen', stories_h2='Fünf Städte.<br>Fünf verschiedene Stimmen.',
@@ -240,7 +244,7 @@ SITE = {
     f1_h="Les sources locales d'abord", f1_p="Sites municipaux, offices de tourisme et organisations patrimoniales — pas seulement Wikipédia. À l'étranger, les sources en langue locale sont utilisées puis racontées dans votre propre langue.",
     f2_h='Mode guide', f2_p='Un récit continu avec la région comme fil conducteur — pays, province, terroir, ville — plutôt que des faits isolés.',
     f3_h='Toujours honnête', f3_p=f"{PRODUCT_NAME} ne prétend jamais savoir exactement ce que vous voyez. Chaque récit indique s'il a été écrit sur place ou relu par la rédaction, avec un bouton pour signaler une erreur.",
-    f4_h="La confidentialité d'abord", f4_p="Aucun compte ni mot de passe. Votre position n'est pas conservée par défaut — seulement si vous l'activez. Vous pouvez consulter, emporter ou effacer les données gardées par 2R.",
+    f4_h="La confidentialité d'abord", f4_p=PRIVACY_COPY['fr']['home'],
     f5_h='Solo ou en famille', f5_p="Choisissez vos centres d'intérêt, écoutez ensemble et jouez à un quiz en chemin. Vous décidez de la place laissée à la voix.",
     f6_h='Fonctionne partout', f6_p='Testé aux Pays-Bas et lors d\'un trajet en Lombardie, en Italie — même qualité, racontée dans votre propre langue.',
     stories_eyebrow='03 · Les villes prennent la parole', stories_h2='Cinq villes.<br>Cinq voix différentes.',
@@ -285,7 +289,7 @@ SITE = {
     f1_h='Fuentes locales primero', f1_p='Webs municipales, oficinas de turismo y organizaciones patrimoniales —no solo Wikipedia. En el extranjero se usan fuentes en el idioma local y se cuentan en tu propio idioma.',
     f2_h='Modo guía', f2_p='Una historia continua con la región como hilo conductor —país, provincia, comarca, localidad— en lugar de datos aislados.',
     f3_h='Siempre honesto', f3_p=f'{PRODUCT_NAME} nunca finge saber exactamente qué ves. Cada historia indica si se escribió en el momento o fue revisada por la redacción, con un botón para informar de errores.',
-    f4_h='La privacidad primero', f4_p='Sin cuenta ni contraseña. Tu ubicación no se guarda por defecto, solo si lo activas. Siempre puedes consultar, llevarte o borrar lo que 2R haya guardado.',
+    f4_h='La privacidad primero', f4_p=PRIVACY_COPY['es']['home'],
     f5_h='Individual o en familia', f5_p='Elige tus intereses, escuchad juntos y jugad a un quiz de viaje. Tú decides cuánto espacio ocupa la voz.',
     f6_h='Funciona en cualquier lugar', f6_p='Probado en los Países Bajos y en un viaje por Lombardía, Italia —misma calidad, narrada en tu propio idioma.',
     stories_eyebrow='03 · Las ciudades hablan', stories_h2='Cinco ciudades.<br>Cinco voces distintas.',
@@ -330,7 +334,7 @@ SITE = {
     f1_h='Fontes locais primeiro', f1_p='Sites municipais, órgãos de turismo e organizações de patrimônio — não só a Wikipédia. No exterior, fontes no idioma local são usadas e recontadas no seu próprio idioma.',
     f2_h='Modo guia', f2_p='Uma história contínua com a região como fio condutor — país, província, região, cidade — em vez de fatos isolados.',
     f3_h='Sempre honesto', f3_p=f'A {PRODUCT_NAME} nunca finge saber exatamente o que você vê. Cada história informa se foi escrita na hora ou revista pela redação, com um botão para comunicar um erro.',
-    f4_h='Privacidade em primeiro lugar', f4_p='Sem conta nem senha. A sua localização não é guardada por padrão, apenas se você ativar. Pode consultar, levar ou apagar o que o 2R guardou.',
+    f4_h='Privacidade em primeiro lugar', f4_p=PRIVACY_COPY['pt']['home'],
     f5_h='Individual ou em família', f5_p='Escolha os seus interesses, ouçam juntos e joguem um quiz de viagem. Você decide quanto espaço a voz ocupa.',
     f6_h='Funciona em qualquer lugar', f6_p='Testado nos Países Baixos e em uma viagem pela Lombardia, Itália — mesma qualidade, narrada no seu próprio idioma.',
     stories_eyebrow='03 · As cidades falam', stories_h2='Cinco cidades.<br>Cinco vozes diferentes.',
@@ -2076,8 +2080,8 @@ PRIV_EXTRA = {'nl': {'h1': 'Jouw reis blijft van jou.',
 
 
 def build_privacy(lang):
-    from privacy_policy import load_policy, render_policy
-    return render_policy(lang, load_policy()[lang], PRIVACY[lang], PRIV_EXTRA[lang], page_shell, public_url)
+    from privacy_policy import render_policy
+    return render_policy(lang, PRIVACY_COPY[lang], PRIVACY[lang], PRIV_EXTRA[lang], page_shell, public_url)
 
 # --- Live verhalen uit de app (goedgekeurd op de besloten leespagina) ------
 # Zoekbaar en met kaart, zodat het archief bruikbaar blijft als het groeit.
@@ -3287,6 +3291,30 @@ def build_site():
     print(f"Klaar: {len(LANGS)} talen x {PAGES_PER_LANG} pagina\x27s = {len(LANGS) * PAGES_PER_LANG} bestanden")
 
 
+def build_privacy_and_home_only():
+    """Werk privacy bij zonder andere inhoud of nieuwe routes te publiceren."""
+    from pathlib import Path
+    pending = []
+    for lang in LANGS:
+        path = Path(OUT) / lang / 'index.html'
+        document = path.read_text(encoding='utf-8')
+        pattern = r'(<h3>' + re.escape(SITE[lang]['f4_h']) + r'</h3>\s*<p>).*?(</p>)'
+        paragraph = html.escape(SITE[lang]['f4_p'])
+        updated, count = re.subn(pattern, lambda m: m[1] + paragraph + m[2], document, flags=re.S)
+        if count != 1:
+            raise ValueError(f'{lang}: verwacht precies één privacyblok op de homepage, vond {count}')
+        pending.append((path, document, updated))
+        privacy_path = Path(OUT) / lang / 'privacy.html'
+        pending.append((privacy_path, privacy_path.read_text(encoding='utf-8'), build_privacy(lang)))
+    # Valideer eerst alle talen: een ontbrekend blok mag geen halve publicatie opleveren.
+    changed = 0
+    for path, original, updated in pending:
+        if original != updated:
+            path.write_text(updated, encoding='utf-8')
+            changed += 1
+    print(f'Privacy en homepage bijgewerkt in {changed} bestaande pagina’s, in {len(LANGS)} talen.')
+
+
 def build_discovery_only():
     """Voeg de routekaart en platformkeuze toe zonder nieuwe routes vrij te geven."""
     from pathlib import Path
@@ -3471,6 +3499,8 @@ if __name__ == "__main__":
                         help='Werk alleen de zes partnerpagina’s bij; behoud alle andere bestanden.')
     scope.add_argument('--privacy-only', action='store_true',
                         help='Bouw alleen de zes privacypagina’s; behoud alle andere publieke bestanden.')
+    scope.add_argument('--privacy-and-home-only', action='store_true',
+                       help='Werk de privacypagina’s en alleen het privacyblok op de bestaande homepages bij.')
     scope.add_argument('--urls-only', action='store_true',
                        help='Corrigeer alleen URL’s in bestaande pagina’s en sitemap; behoud teksten en routegegevens.')
     scope.add_argument('--route-guidance-only', action='store_true',
@@ -3493,6 +3523,8 @@ if __name__ == "__main__":
         build_urls_only()
     elif args.route_guidance_only:
         build_route_guidance_only()
+    elif args.privacy_and_home_only:
+        build_privacy_and_home_only()
     elif args.privacy_only:
         for lang in LANGS:
             write(f'{lang}/privacy.html', build_privacy(lang))

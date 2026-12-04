@@ -5,24 +5,34 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+LANGUAGES = ('nl', 'en', 'de', 'fr', 'es', 'pt')
 
 
-def load_policy():
+def load_policy(*, register=None):
     policy = json.loads((ROOT / 'privacy.json').read_text(encoding='utf-8'))
-    terms = json.loads((ROOT.parent / 'gedeeld/waarheden.json').read_text(encoding='utf-8'))['bewaartermijnen_dagen']
+    if register is None:
+        register = json.loads((ROOT.parent / 'gedeeld/waarheden.json').read_text(encoding='utf-8'))
+    terms = register['bewaartermijnen_dagen']
     if terms['opname'] != 0:
         raise ValueError('Opnamebeleid gewijzigd: beoordeel eerst de privacytekst opnieuw.')
+    for key in ('locatie', 'vraag_tekst', 'logboek', 'verhalen', 'meldingen'):
+        if type(terms[key]) is not int or terms[key] <= 0:
+            raise ValueError(f'Bewaartermijn {key} moet een positief geheel getal zijn.')
+    published_build = register['winkel']['build']
+    if type(published_build) is not int or published_build <= 0:
+        raise ValueError('winkel.build moet de gepubliceerde iPhone-build bevatten.')
     words = {'nl': {7: 'zeven'}, 'en': {7: 'seven'}, 'de': {7: 'sieben'},
              'fr': {7: 'sept'}, 'es': {7: 'siete'}, 'pt': {7: 'sete'}}
     copy = policy['languages']
-    if set(copy) != set(words):
+    if set(copy) != set(LANGUAGES):
         raise ValueError('Privacytekst moet alle zes websitetalen bevatten.')
     for lang, text in copy.items():
         values = {key: words[lang].get(terms[key], str(terms[key]))
                   for key in ('locatie', 'vraag_tekst', 'logboek', 'verhalen', 'meldingen')}
         text['paragraphs'] = [p.format(**values) for p in text['paragraphs']]
+        text['home'] = text['home'].format(**values)
         text['details'] = text['details'].format(**values)
-        text['rollout'] = text['rollout'].format(build=policy['effective_build'])
+        text['rollout'] = text['rollout'].format(build=published_build)
         text['updated'] = text['updated'].format(date=date.fromisoformat(policy['updated']).strftime('%d-%m-%Y'))
     return copy
 
